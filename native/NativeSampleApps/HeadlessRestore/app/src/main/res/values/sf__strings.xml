@@ -1,0 +1,4 @@
+<resources>
+    <string name="sf__app_name">Headless Restore Probe</string>
+    <string name="sf__status">Synthetic provider probe only. Real Salesforce authentication: BLOCKED. No background sign-in implemented. Evidence is in app-private noBackup storage.</string>
+</resources>

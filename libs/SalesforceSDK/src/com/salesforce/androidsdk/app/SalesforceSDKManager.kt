@@ -1871,6 +1871,8 @@ open class SalesforceSDKManager protected constructor(
             return
         }
 
+        if (com.salesforce.androidsdk.auth.restore.RestoreRuntime.suppressAutomaticLogin(activityContext)) return
+
         val loginIntent = Intent(activityContext, loginActivityClass).apply {
             setPackage(activityContext.packageName)
             flags = FLAG_ACTIVITY_SINGLE_TOP

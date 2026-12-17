@@ -22,6 +22,13 @@ dependencies {
     api(libs.androidx.work.runtime.ktx)
 
     implementation(libs.play.integrity)
+    implementation("androidx.credentials:credentials:1.6.0")
+    implementation("androidx.credentials:credentials-play-services-auth:1.6.0")
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20250517")
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.1")
+    testImplementation("io.mockk:mockk:1.14.5")
+    testImplementation("org.robolectric:robolectric:4.16.1")
     implementation(libs.accompanist.drawablepainter)
     implementation(libs.material)  // remove this when all XML is gone
     implementation(libs.androidx.appcompat)
@@ -77,6 +84,9 @@ android { // TODO: This cannot be resolved until newDSL=true
     }
 
     sourceSets {
+        // Keep variant/test code outside the legacy recursive main "src" directory.
+        getByName("debug").java.directories.apply { clear(); add("debug") }
+        getByName("testDebug").java.directories.apply { clear(); add("unit-tests") }
         getByName("main") {
             manifest.srcFile("AndroidManifest.xml")
             java.directories.add("src")
